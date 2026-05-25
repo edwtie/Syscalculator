@@ -1,8 +1,13 @@
-# Syscalculator 2.0 Daily Source
+# Syscalculator 2.0 Beta Source
 
-Syscalculator is de nieuwe C#/.NET lijn van de oude Syscalculator/NOD software. De repository bevat nu meer dan alleen de NOD-engine: de WinForms app, Tiedragon graph-libraries, de nieuwe language-package toolchain, help/HTML tooling, updater en de onderhoudslijn voor Syscalculator 1.74.
+Deze branch is de beta-lijn van Syscalculator 2.0. Beta is bedoeld voor
+geteste prereleases: stabieler dan Daily, maar nog niet de production-lijn.
+Nieuwe ontwikkeling begint in Daily, wordt hier samengebracht voor testers, en
+gaat pas daarna naar Production.
 
-De daily-lijn is bedoeld als actieve ontwikkelbron voor Beta 2. Belangrijke onderdelen zijn al beschikbaar, maar daily blijft een testkanaal.
+Syscalculator bevat nu meer dan alleen de NOD-engine: de WinForms app,
+Tiedragon graph-libraries, de language-package toolchain, help/HTML tooling,
+updater en de aparte onderhoudslijn voor Syscalculator 1.74.
 
 Historisch loopt de lijn terug naar Tiedos/Nodelistomzetter, Nodomzet en
 Hong-technologie uit 1997: gegevens converteren of omzetten als kernidee. Zie
@@ -27,10 +32,16 @@ met MoneyCalculator, Syscalculator 1.74 en Syscalculator 2.0.
 ```text
 Syscalculator 1.74        VB6 onderhoudslijn voor NOD 1.0 legacy fixes
 Syscalculator 2.0 Daily   actieve C#/.NET ontwikkellijn
-Syscalculator 2.0 Beta 2  volgende beta met Graph3D/geometry en Language Package 1.0
+Syscalculator 2.0 Beta    prerelease voor testers
+Syscalculator 2.0 Production stabiele publieke 2.0-lijn
 ```
 
-Zie `docs/SYSCALCULATOR_1_74_MAINTENANCE.md` voor de onderhoudsregels van de oude VB6-lijn. Zie `docs/RELEASE_PLAN.md` voor de releaseplanning van 1.74, 2.0 Daily, Beta en Production.
+Syscalculator 1.74 is de vierde weg: geen 2.0-beta, maar een aparte
+VB6/NOD 1.0 onderhoudslijn voor bestaande klassieke installaties.
+
+Zie `docs/SYSCALCULATOR_1_74_MAINTENANCE.md` voor de onderhoudsregels van de
+oude VB6-lijn. Zie `docs/RELEASE_PLAN.md` voor de releaseplanning van 1.74,
+2.0 Daily, Beta en Production.
 
 ## Projecten
 
