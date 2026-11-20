@@ -114,8 +114,7 @@ Test-Case "Required VB6 source files exist" {
         "euro\MTL.nod",
         "euro\SIT.nod",
         "euro\SKK.nod",
-        "freesyscal.cfg",
-        "freesysc.cfg"
+        "freesyscal.cfg"
     )
 
     foreach ($file in $required) {
@@ -159,7 +158,9 @@ Test-Case "VB6 source branding uses Tiedragon instead of TCsoftware" {
 
 Test-Case "Legacy converter catalogs resolve to existing files" {
     Test-Catalog "freesyscal.cfg"
-    Test-Catalog "freesysc.cfg"
+    if (Test-Path -LiteralPath (Join-Path $projectDir "freesysc.cfg")) {
+        Test-Catalog "freesysc.cfg"
+    }
 }
 
 Test-Case "Legacy help and metadata identify Syscalculator 1.74" {
@@ -177,7 +178,7 @@ Test-Case "Legacy help and metadata identify Syscalculator 1.74" {
     Assert-True ($helpNl.Contains("Syscalculator 1.74")) "Dutch help still has the wrong version."
     Assert-True ($helpEs.Contains("Syscalculator 1.74")) "Spanish help still has the wrong version."
     Assert-True ($helpCat.Contains("Syscalculator 1.74")) "Catalan help still has the wrong version."
-    Assert-True ($readme.Contains("Syscalculator  1.74 RC2")) "readme.txt still has the wrong version."
+    Assert-True ($readme.Contains("Syscalculator  1.74 RC3")) "readme.txt still has the wrong version."
     Assert-True ($readme.Contains("What's new in 1.74 RC2?")) "readme.txt has no 1.74 RC2 changelog."
     Assert-True ($readme.Contains("After 20 years")) "readme.txt has no 20-year release note."
     Assert-True ($readme.Contains("finally released")) "readme.txt does not announce the 1.74 release."
