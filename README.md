@@ -1,267 +1,160 @@
-# Syscalculator 2.0 Beta 2 Source
+# Syscalculator 2.0 Beta 2
 
-Syscalculator is de nieuwe C#/.NET lijn van de oude Syscalculator/NOD software. De repository bevat nu meer dan alleen de NOD-engine: de WinForms app, Tiedragon graph-libraries, de nieuwe language-package toolchain, help/HTML tooling, updater en de onderhoudslijn voor Syscalculator 1.74.
+**English** · [Nederlands](README.nl.md)
 
-De beta-lijn is bedoeld als geteste prerelease voor gebruikers die nieuwer willen
-testen dan production, maar stabieler dan daily. Deze branch bevat Beta 2 met de
-wijzigingen sinds Beta 1.
+Syscalculator is the C#/.NET successor to the original Syscalculator/NOD software. This repository includes the NOD engine, the WinForms app, Tiedragon graph libraries, the language package toolchain, Help and HTML tools, the updater, and the Syscalculator 1.74 maintenance line.
 
-## Release 2026-05-25
+Beta is the tested prerelease channel between the Daily development channel and Production. This branch contains Beta 2 and the changes since Beta 1.
 
-Beta 2 beschrijft de wijzigingen sinds Beta 1. De oudere Beta 1-assets zijn
-opgeruimd; deze release draait om de nieuwe Graph3D/help-fixes, gesigneerde
-taalpackages en updater-route.
+## Release of May 25, 2026
 
-Nieuw sinds Beta 1:
+Beta 2 focuses on Graph3D and Help fixes, signed language packages, and the updater. The older Beta 1 release assets have been cleaned up.
 
-- Graph3D: camera/viewpoint-cijfers, grid/line toggles, Z-lijn en sleep/draai-gedrag zijn verder uitgewerkt.
-- Help en ToolEditor: verified-language slot in help, taalkeuze en NOD/ToolEditor-help.
-- Theme: dark/light fixes voor help, preview, editor, media en About-dialogs.
-- Language Package: alle 9 `.lngpdk` taalpackages zijn signed; Beta 2 gebruikt `tiedragon-language-beta-2026`.
-- Build/installer: daily/beta/release weigert nu te bouwen wanneer package signing ontbreekt.
+- **Graph3D** improves camera and viewpoint values, grid and line toggles, the Z-axis line, and dragging and rotation.
+- **Help and ToolEditor** add a verified-language slot in Help, language selection, and NOD and ToolEditor help.
+- **Themes** improve dark and light mode in Help, previews, the editor, media views, and About dialogs.
+- **Language packages** include nine signed `.lngpdk` files. Beta 2 uses `tiedragon-language-beta-2026`. Daily uses `tiedragon-language-dev-2026`.
+- **Builds and installers** for Daily, Beta, and Production fail when package signing is missing.
 
-Daily blijft het ontwikkelkanaal en gebruikt `tiedragon-language-dev-2026`; deze
-beta gebruikt `tiedragon-language-beta-2026`.
+The updater uses the [Tiedragon update manifest](https://tiedragon.nl/api/syscalculator-updates/syscalculator.json). The May 25 assets are available as a [GitHub prerelease](https://github.com/edwtie/Syscalculator/releases) and are intended for publication under `tiedragon.nl/downloads/syscalculator/...` for the updater.
 
-De updater gebruikt de Tiedragon manifest-route:
+Syscalculator's history goes back to Tiedos/Nodelistomzetter, Nodomzet, and Hong technology from 1997. Data conversion is the common thread. The [project history](docs/SYSCALCULATOR_HISTORY.md) includes an archived source and traces the relationship with MoneyCalculator, Syscalculator 1.74, and Syscalculator 2.0.
 
-```text
-https://tiedragon.nl/api/syscalculator-updates/syscalculator.json
-```
+## Features
 
-De 25-mei assets staan als GitHub prerelease en zijn bedoeld om ook onder
-`tiedragon.nl/downloads/syscalculator/...` te publiceren voor de updater.
+- NOD 1.0 compatibility for existing converters, including `chg`, `trans`, and `math ans + - * /`.
+- NOD 2.0 math with `ans`, `e`, `pi`, `ln`, `log`, `abs`, `sqrt`, `pow`, trigonometry, modulo, and numerical calculus.
+- Basic equation and solver support with `given`, `equation`, `solve`, and `constraint`.
+- NOD Data with `table`, `field`, `phoneformat`, `output`, `preview`, `backup`, and `lookup`.
+- Graph2D and Graph3D through the Tiedragon graph libraries. The 3D geometry tools include X/Y/Z coordinates, 2D and 3D modes, grids, axes, labels, a point table, red points, vector arrows, camera controls, a navigator, zoom, rotation, and a compass.
+- Language Package 1.0 with `.lngpdk` files, SHA-256 verification, quality checks, ToolEditor, and tools for Help HTML and media.
+- Interface text, Help, NOD Help, and formula cards loaded from bundled language packages, with fallback to built-in files.
+- A WinForms app for the Daily, Beta, and Production channels, plus build and test scripts for those channels and the legacy 1.74 line.
 
-Historisch loopt de lijn terug naar Tiedos/Nodelistomzetter, Nodomzet en
-Hong-technologie uit 1997: gegevens converteren of omzetten als kernidee. Zie
-`docs/SYSCALCULATOR_HISTORY.md` voor de teruggevonden Wayback-bron en de relatie
-met MoneyCalculator, Syscalculator 1.74 en Syscalculator 2.0.
+## Development and release channels
 
-## Wat zit erin
+| Line | Purpose |
+| --- | --- |
+| Syscalculator 1.74 | VB6 maintenance line for legacy NOD 1.0 fixes |
+| Syscalculator 2.0 Daily | Active C#/.NET development |
+| Syscalculator 2.0 Beta 2 | Tested prerelease with Graph3D geometry and Language Package 1.0 |
 
-- NOD 1.0 compatibility voor bestaande converters, zoals `chg`, `trans` en `math ans + - * /`.
-- NOD 2.0 math met `ans`, `e`, `pi`, `ln`, `log`, `abs`, `sqrt`, `pow`, trigonometrie, modulo en numerieke calculus.
-- Equation/solver basis met `given`, `equation`, `solve` en `constraint`.
-- NOD Data als model voor `table`, `field`, `phoneformat`, `output`, `preview`, `backup` en `lookup`.
-- Graph2D en Graph3D via Tiedragon graph-libraries.
-- Graph3D/geometry basis voor X/Y/Z-ruimte, 2D/3D-modus, grids, assen, labels, puntentabel, rode punten, vectorpijlen, camera/navigator, zoom, rotatie en kompas.
-- Language Package 1.0 met `.lngpdk`, SHA-256 controle, quality gates, ToolEditor en HTML-help/media beheer.
-- Syscalculator laadt taal, help, NOD-help en formulekaart nu package-aware uit gebundelde `.lngpdk` packages, met fallback naar ingebouwde bestanden.
-- WinForms UI voor Syscalculator 2.0 daily/beta/production.
-- Test- en buildscripts voor daily, beta, production en de oude 1.74-lijn.
+See the [1.74 maintenance guide](docs/SYSCALCULATOR_1_74_MAINTENANCE.md) and the [release plan](docs/RELEASE_PLAN.md) for all channels, including Production.
 
-## Ontwikkellijnen
+## Repository layout
 
-```text
-Syscalculator 1.74        VB6 onderhoudslijn voor NOD 1.0 legacy fixes
-Syscalculator 2.0 Daily   actieve C#/.NET ontwikkellijn
-Syscalculator 2.0 Beta 2  volgende beta met Graph3D/geometry en Language Package 1.0
-```
+| Path | Purpose |
+| --- | --- |
+| `src/syscalculator` | Syscalculator 2.0 WinForms app |
+| `src/Tiedragon.NodSystem.Core` | NOD parser, engine, math, equations, and data |
+| `src/Tiedragon.Graph` | Shared graph primitives, formatting, arrows, and overlay styling |
+| `src/Tiedragon.Graph.2D` | Graph2D API and WinForms rendering in `Tiedragon.Graph.G2D` |
+| `src/Tiedragon.Graph.3D` | Graph3D API, projection, grid, camera, and compass in `Tiedragon.Graph.G3D` |
+| `src/Tiedragon.Help` | Shared Help and HTML utilities |
+| `src/Tiedragon.LanguagePackage` | Standalone compiler and validator for `.lngpdk` packages |
+| `src/Tiedragon.ToolEditor` | Standalone editor for language packages, Help HTML, and media |
+| `src/Tiedragon.ClipboardConvert` | Clipboard and data conversion utilities |
+| `src/Syscalculator.Updater` | Updater helper |
+| `src/NodSystem.Demo` | Console demo |
+| `src/NodSystem.Tests` | Console test runner without an external NuGet test framework |
+| `src/Syscalculator.UI.Uwp` | Experimental UWP placeholder |
 
-Zie `docs/SYSCALCULATOR_1_74_MAINTENANCE.md` voor de onderhoudsregels van de oude VB6-lijn. Zie `docs/RELEASE_PLAN.md` voor de releaseplanning van 1.74, 2.0 Daily, Beta en Production.
+The [architecture index](docs/ARCHITECTURE_INDEX.md) links to the main design documents. See also the [technical details](docs/TECHNICAL_DETAILS.md), [graph architecture diagram](docs/TIEDRAGON_GRAPH_ARCHITECTURE.svg), [language package design](docs/LANGUAGE_PACKAGE_DESIGN.md), [LNGPDK package model](docs/LNGPDK_PACKAGE_MODEL.md), and [language package tool](docs/LANGUAGE_PACKAGE_TOOL.md).
 
-## Projecten
+## Graph2D and Graph3D
 
-```text
-src/syscalculator              WinForms app voor Syscalculator 2.0
-src/Tiedragon.NodSystem.Core   NOD parser, engine, math, equation en data core
-src/Tiedragon.Graph            gedeelde graph-basis, formatting, pijlen en overlay-stijl
-src/Tiedragon.Graph.2D         Graph2D API en WinForms-rendering, namespace Tiedragon.Graph.G2D
-src/Tiedragon.Graph.3D         Graph3D API, projectie, grid, camera, kompas, namespace Tiedragon.Graph.G3D
-src/Tiedragon.Help             gedeelde Help/HTML helpers
-src/Tiedragon.LanguagePackage  zelfstandige compiler/validator voor .lngpdk taalpackages
-src/Tiedragon.ToolEditor       zelfstandige ToolEditor-app voor taalpackages, help-HTML en media
-src/Tiedragon.ClipboardConvert clipboard/data conversie helpers
-src/Syscalculator.Updater      updater helper
-src/NodSystem.Demo             demo-console
-src/NodSystem.Tests            test-console zonder NuGet testframework
-src/Syscalculator.UI.Uwp       UWP placeholder/experiment
-```
+Graph Preview is the 2D graph workflow. Graph3D reuses its controls where applicable, including range, step size, lines, grids, tables, points, and the enlarged preview.
 
-De actuele architectuur staat in:
+| Namespace | Purpose |
+| --- | --- |
+| `Tiedragon.Graph` | Shared graph primitives |
+| `Tiedragon.Graph.G2D` | Graph2D public API and renderer |
+| `Tiedragon.Graph.G3D` | Graph3D public API, projection, camera, grid, and compass |
 
-- `docs/TECHNICAL_DETAILS.md`
-- `docs/ARCHITECTURE_INDEX.md`
-- `docs/SYSCALCULATOR_HISTORY.md`
-- `docs/TIEDRAGON_GRAPH_ARCHITECTURE.svg`
-- `docs/LANGUAGE_PACKAGE_DESIGN.md`
-- `docs/LNGPDK_PACKAGE_MODEL.md`
-- `docs/LANGUAGE_PACKAGE_TOOL.md`
-
-## Graph2D en Graph3D
-
-Graph Preview is de 2D graph-workflow. Graph3D bouwt hierop door met dezelfde gebruikerslogica waar dat kan: bereik, stap, lijnen, grid, tabel, punten en grote preview.
-
-De graph-namespaces zijn:
-
-```text
-Tiedragon.Graph       gedeelde graph primitives
-Tiedragon.Graph.G2D   Graph2D public API en renderer
-Tiedragon.Graph.G3D   Graph3D public API, projectie, camera, grid en compass
-```
-
-Graph3D is in daily beschikbaar als foundation voor 3D-geometrie. Echte surface plots zoals `z = f(x,y)` blijven roadmapwerk en worden gevolgd in GitHub issue #8: "Roadmap: continue 3D graph and surface visualization for advanced NOD math".
+Graph3D is available in Daily as a foundation for 3D geometry. Surface plots such as `z = f(x,y)` are tracked in [issue #8](https://github.com/edwtie/Syscalculator/issues/8).
 
 ## Language Package 1.0
 
-De oude losse `.lng` aanpak groeit door naar `.objpdk` bronpackages en `.lngpdk` distributiepackages. Een package bevat taalteksten, HTML-help, NOD-help, formulekaarten, toegestane media en package metadata. Daily publiceert de gecompileerde `.lngpdk` mee onder `LanguagePackages`, zodat Syscalculator direct de packageversie kan gebruiken.
+| Format | Purpose |
+| --- | --- |
+| `.lng` | Plain-text `key=value` translations for menus, buttons, and short interface text. Useful for quick edits and legacy compatibility. |
+| `.objpdk` | Editable source package for ToolEditor, generators, and AI agents. Holds templates, HTML sources, media, and drafts. |
+| `.lngpdk` | Compiled distribution package with `language/<code>.lng`, Help, NOD Help, formula cards, allowed media, a manifest, SHA-256 checks, and optional signing. |
 
-Kort verschil:
+Compiled packages require a build step and must pass validation. Grouping Help and media into the package keeps these files together. Daily ships the compiled packages under `LanguagePackages`. ToolEditor can edit translations, Help, NOD Help, formula cards, and media.
 
-- `.lng` is een los tekstbestand met alleen vertaalregels in `key=value` vorm, bijvoorbeeld menu's, knoppen en korte UI-teksten.
-- `.objpdk` is het bewerkbare bronpakket voor ToolEditor, generatoren en AI-agenten. Hierin zitten templates, HTML-bronnen, media en conceptwerk.
-- `.lngpdk` is het gecompileerde taalpakket. Het bevat `language/<code>.lng` plus definitieve HTML-help, NOD-help, formulekaarten, media, manifestmetadata, SHA-256-controles en eventueel signing.
-- `.lng` blijft fallback en snelle handmatige compatibiliteit. `.objpdk` is authoring. `.lngpdk` is de releasevorm voor Daily/Beta met validatie en quality gates.
+The toolchain checks encoding, allowed package files, internal links, and whether images exist and can be previewed. It rejects draft text in release Help, verifies SHA-256 checksums for the package and payload, and allows only `basis.js`, `main-help.js`, `nod.js`, `nod-popup.js`, and `formula.js`.
 
-Voordelen/nadelen:
+The nine generated packages in `web/packages/languages` are `deu`, `eng`, `fra`, `ind`, `ita`, `ned`, `por`, `spa`, and `zho`.
 
-- `.lng` is eenvoudig te lezen en snel handmatig te corrigeren, maar bevat geen help, media, metadata of sterke distributiecontrole. Grote teksten en HTML-help worden in `.lng` lastig te onderhouden, omdat je dan lange regels, escaping en losse link/media-afspraken krijgt.
-- `.objpdk` houdt help, templates en media onderhoudbaar, maar is geen releasebestand. `.lngpdk` houdt alles bij elkaar en voorkomt ontbrekende help/media door validatie, maar vraagt een compileerstap en wordt geweigerd als de package niet klopt.
+`language.cfg` can select both the legacy language file and the compiled package.
 
-De package toolchain controleert onder andere:
-
-- geen mojibake in `.lng`, HTML, JSON of docs;
-- geen onbekende bestanden in packages;
-- geen losse concepttekst in release-help;
-- werkende interne links;
-- bestaande en previewbare afbeeldingen;
-- alleen allowlisted JavaScript: `basis.js`, `main-help.js`, `nod.js`,
-  `nod-popup.js`, `formula.js`;
-- SHA-256 checks voor package en payload.
-
-Alle gegenereerde taalpackages in `web/packages/languages` zijn nu compleet en actief:
-
-```text
-deu, eng, fra, ind, ita, ned, por, spa, zho
-```
-
-ToolEditor is de zelfstandige editor voor deze packages. Daarmee kunnen vertaling, HTML-help, NOD-help, formulekaart en media beheerd worden zonder handmatig door pakketbestanden te zoeken.
-
-`language.cfg` kan naast het oude taalbestand ook het package aanwijzen:
-
-```ini
+~~~ini
 language=ned.lng
 languagePackage=ned
-```
+~~~
 
-Als het package ontbreekt of wordt geweigerd, valt Syscalculator terug op de losse `.lng` en ingebouwde helpbestanden.
+If a package is missing or fails validation, Syscalculator falls back to the standalone `.lng` file and built-in Help files.
 
-## Build
+## Build, run, and test
 
-WinForms app bouwen:
+Build the WinForms app, language package compiler, and ToolEditor.
 
-```bash
+~~~bash
 dotnet build src/syscalculator/Syscalculator.UI.WinForms.csproj
-```
-
-Language Package compiler bouwen:
-
-```bash
 dotnet build src/Tiedragon.LanguagePackage/Tiedragon.LanguagePackage.csproj
-```
-
-ToolEditor bouwen:
-
-```bash
 dotnet build src/Tiedragon.ToolEditor/Tiedragon.ToolEditor.csproj
-```
+~~~
 
-## Run
+On Windows, run Syscalculator, the console demo, or the test runner.
 
-Syscalculator starten op Windows:
-
-```bash
+~~~bash
 dotnet run --project src/syscalculator
-```
-
-Demo-console:
-
-```bash
 dotnet run --project src/NodSystem.Demo
-```
-
-Tests:
-
-```bash
 dotnet run --project src/NodSystem.Tests
-```
+~~~
 
-Verwachte testuitkomst:
+The expected test output is `All tests passed.`
 
-```text
-All tests passed.
-```
+## Generate and validate packages
 
-## Packages
+Use PowerShell 7 or later. The scripts reject Windows PowerShell 5.1 to avoid encoding errors in `.lng`, HTML, and JSON files.
 
-Taalpackages opnieuw genereren:
-
-```powershell
+~~~powershell
 pwsh -NoProfile -ExecutionPolicy Bypass -File tools/Generate-LanguagePackages.ps1
-```
+~~~
 
-Gebruik PowerShell 7 of nieuwer voor language-package scripts. Oude Windows
-PowerShell 5.1 wordt geweigerd, omdat encoding anders te makkelijk mojibake in
-`.lng`, HTML of JSON veroorzaakt.
+Validate a generated package.
 
-Een package valideren:
-
-```bash
+~~~bash
 dotnet run --project src/Tiedragon.LanguagePackage -- validate web/packages/languages/Syscalculator.Language.ned.lngpdk
-```
+~~~
 
-De public index staat in:
-
-```text
-web/packages/languages/language-packages.json
-```
+The [public package index](web/packages/languages/language-packages.json) lists the available packages.
 
 ## Installers
 
-Syscalculator 2.0 gebruikt Inno Setup 6 via `installer/Syscalculator.iss`.
-De installer-build gebruikt PowerShell 7, genereert de taalpackages opnieuw,
-publiceert ze onder `LanguagePackages` en schrijft `languagePackage=...` in
-`language.cfg`.
+Syscalculator 2.0 uses Inno Setup 6 through `installer/Syscalculator.iss`. The PowerShell 7 build regenerates the language packages, puts them under `LanguagePackages`, and writes `languagePackage=...` to `language.cfg`.
 
-```bat
+~~~bat
 BUILD_INSTALLER.bat daily
 BUILD_INSTALLER.bat beta
 BUILD_INSTALLER.bat production
-```
+~~~
 
-Output:
+Output is written to `artifacts\installer`. In VS Code, use **Terminal > Run Task** and select `build installer daily`, `build installer beta`, or `build installer production`.
 
-```text
-artifacts\installer
-```
+The legacy VB6 line has a separate installer script under `installer/Syscalculator174.iss`.
 
-In VS Code kunnen dezelfde builds via Terminal > Run Task worden gestart:
-
-```text
-build installer daily
-build installer beta
-build installer production
-```
-
-De oude VB6-lijn heeft een aparte installer via `installer/Syscalculator174.iss`:
-
-```bat
+~~~bat
 BUILD_SYSCALCULATOR174_INSTALLER.bat -Channel rc2
-```
+~~~
 
-Output:
+Output is written to `artifacts\legacy\installer`. See the [Inno Setup installer guide](docs/INNO_SETUP_INSTALLER.md) for details.
 
-```text
-artifacts\legacy\installer
-```
+## NOD examples
 
-Zie `docs/INNO_SETUP_INSTALLER.md` voor installer-details.
-
-## NOD functies
-
-Voorbeelden van moderne NOD math:
-
-```nod
+~~~nod
 math sin(ans)
 math sind(ans)
 math log(ans,2)
@@ -270,29 +163,19 @@ math ans % 2
 diff ans^2
 integral 0,1 ans^2
 limit 0 sin(ans)/ans
-```
+~~~
 
-Calculation Trace kan tussenstappen bewaren en terugrekenen:
+Calculation Trace can record intermediate steps and use them for reverse calculations.
 
-```csharp
+~~~csharp
 NodEngine.ConvertForwardWithTrace(...)
 NodEngine.ConvertReverseFromTrace(...)
-```
+~~~
 
-Complexe formules blijven expliciete `reverse` regels nodig hebben wanneer automatische reverse niet veilig genoeg is.
+Complex formulas still require explicit `reverse` rules when automatic reversal cannot safely recover the input.
 
-## Dependencies
+## Dependencies and changelog
 
-NuGet package versions worden centraal beheerd in `Directory.Packages.props`.
+NuGet package versions are centralized in `Directory.Packages.props`. The WinForms app uses `Microsoft.Web.WebView2` for HTML, Help, and formula previews. Most dependencies are internal project references.
 
-Huidige externe package:
-
-```text
-Microsoft.Web.WebView2  WinForms HTML/help/formula preview support
-```
-
-De meeste code blijft in interne project references. De test-console blijft bewust licht zonder extern testframework.
-
-## Changelog
-
-Zie `CHANGELOG.md` voor de overgang van Syscalculator 1.72 naar de moderne Syscalculator 2.0-lijn.
+See the [changelog](CHANGELOG.md) for the transition from Syscalculator 1.72 to the 2.0 line.
