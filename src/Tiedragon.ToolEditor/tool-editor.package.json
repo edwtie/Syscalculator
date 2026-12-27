@@ -1,0 +1,9 @@
+{
+  "producer": "Tiedragon",
+  "productName": "Syscalculator",
+  "softwareId": "tiedragon.syscalculator",
+  "packageIdPrefix": "tiedragon.language.",
+  "objectPackageFilePrefix": "Syscalculator.Language.",
+  "compiledPackageFilePrefix": "Syscalculator-",
+  "fallbackLanguage": "eng"
+}

@@ -29,6 +29,7 @@ $outputRoot = Join-Path $repoRoot $OutputDirectory
 $conceptRoot = Join-Path $repoRoot $ConceptDirectory
 $objectPackageRoot = Join-Path $repoRoot $ObjectPackageDirectory
 $project = Join-Path $repoRoot "src/Tiedragon.LanguagePackage/Tiedragon.LanguagePackage.csproj"
+$syscalculatorProject = Join-Path $repoRoot "src/syscalculator/Syscalculator.UI.WinForms.csproj"
 $policyPath = Join-Path $repoRoot "src/Tiedragon.LanguagePackage/language-package-policy.ini"
 $signingEnabled = -not [string]::IsNullOrWhiteSpace($SigningPrivateKey) -or -not [string]::IsNullOrWhiteSpace($SigningKeyId)
 
@@ -699,7 +700,7 @@ foreach ($languageFile in $languageFiles) {
     Remove-AuthoringHelpContent -TargetRoot $concept
     Set-GeneratedHelpContentFromLanguageMap -TargetRoot $concept -LanguageMap $languageMap
     Set-ToolEditorHelpContent -TargetRoot $concept -LanguageCode $code
-    dotnet run --project $project --no-restore -- export-formula-cards (Join-Path $concept "formula") $languageFile.FullName | Out-Host
+    dotnet run --project $syscalculatorProject --no-restore -- -generateformulecards $concept $languageFile.FullName | Out-Host
     Add-RequiredHelpMedia -TargetRoot $concept
     Expand-AllPackageTextTokens -TargetRoot $concept -LanguageMap $languageMap
 

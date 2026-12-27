@@ -16,6 +16,9 @@ internal static class Program
     {
         try
         {
+            if (TryRunGenerateFormulaCardsCommand(args))
+                return;
+
             if (args.Any(IsHelpSwitch))
             {
                 SyscalculatorDebugger.Log("Startup mode: CommandLineHelp");
@@ -114,13 +117,49 @@ internal static class Program
                arg.Equals("/?", StringComparison.OrdinalIgnoreCase);
     }
 
-    private static void ShowCommandLineHelp()
+    private static bool TryRunGenerateFormulaCardsCommand(string[] args)
+    {
+        var commandIndex = Array.FindIndex(args, IsGenerateFormulaCardsSwitch);
+        if (commandIndex < 0)
+            return false;
+
+        EnsureConsole();
+        if (args.Length <= commandIndex + 1)
+        {
+            Console.Error.WriteLine("Usage: Syscalculator.exe -generateformulecards <package-source-folder> [language-file.lng]");
+            Environment.ExitCode = 2;
+            return true;
+        }
+
+        var outputFolder = args[commandIndex + 1];
+        var languageFile = args.Skip(commandIndex + 2).FirstOrDefault(arg => !arg.StartsWith('-') && !arg.StartsWith('/'));
+        var result = FormulaCardPackageGenerator.Generate(outputFolder, languageFile);
+        Console.WriteLine("generated formula cards: " + result.CardCount);
+        Console.WriteLine("output: " + result.OutputFolder);
+        return true;
+    }
+
+    private static bool IsGenerateFormulaCardsSwitch(string arg)
+    {
+        return arg.Equals("-generateformulecards", StringComparison.OrdinalIgnoreCase) ||
+               arg.Equals("/generateformulecards", StringComparison.OrdinalIgnoreCase) ||
+               arg.Equals("--generate-formula-cards", StringComparison.OrdinalIgnoreCase);
+    }
+
+    private static void EnsureConsole()
     {
         if (!AttachConsole(AttachParentProcess))
             AllocConsole();
 
-        using var output = new StreamWriter(Console.OpenStandardOutput()) { AutoFlush = true };
+        var output = new StreamWriter(Console.OpenStandardOutput()) { AutoFlush = true };
+        var error = new StreamWriter(Console.OpenStandardError()) { AutoFlush = true };
         Console.SetOut(output);
+        Console.SetError(error);
+    }
+
+    private static void ShowCommandLineHelp()
+    {
+        EnsureConsole();
 
         Console.WriteLine();
         Console.WriteLine(AppVersionInfo.DisplayVersion);
@@ -143,6 +182,9 @@ internal static class Program
         Console.WriteLine("  Syscalculator.exe -tray");
         Console.WriteLine("      Start Syscalculator hidden in the system tray.");
         Console.WriteLine();
+        Console.WriteLine("  Syscalculator.exe -generateformulecards <package-source-folder> [language-file.lng]");
+        Console.WriteLine("      Generate formula-card package source files under formula/.");
+        Console.WriteLine();
         Console.WriteLine("  Syscalculator.exe -help");
         Console.WriteLine("      Show this help text.");
         Console.WriteLine();
@@ -150,6 +192,7 @@ internal static class Program
         Console.WriteLine("  -tool, /tool, --tool");
         Console.WriteLine("  -wizardtool, /wizardtool, --wizardtool");
         Console.WriteLine("  -tray, /tray, --tray");
+        Console.WriteLine("  -generateformulecards, /generateformulecards, --generate-formula-cards");
         Console.WriteLine("  -help, /help, --help, -?, /?");
         Console.WriteLine();
     }

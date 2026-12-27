@@ -25,7 +25,6 @@ public sealed class ToolEditorForm : Form
 {
     private const string LanguagePackageMagicText = "SYSCALC-LNGPDK";
     private const int LanguagePackageContainerFormat = 1;
-    private const string LanguagePackageSoftwareId = "tiedragon.syscalculator";
     private const string LanguagePackageType = "language";
     private const string ObjectPackageExtension = ".objpdk";
     private const string CompiledPackageExtension = ".lngpdk";
@@ -123,6 +122,7 @@ public sealed class ToolEditorForm : Form
         PropertyNameCaseInsensitive = true,
         WriteIndented = true,
     };
+    private static readonly ToolEditorPackageProfile PackageProfile = ToolEditorPackageProfile.LoadDefault();
 
     private static readonly Regex HtmlCommentRegex = new("<!--.*?-->", RegexOptions.Singleline | RegexOptions.Compiled);
     private static readonly Regex HtmlTagRegex = new("</?[a-zA-Z][^>]*?>", RegexOptions.Singleline | RegexOptions.Compiled);
@@ -1004,7 +1004,7 @@ public sealed class ToolEditorForm : Form
             ? "eng"
             : language.Code;
         var author = text("dialog.language.info.local_author", "Local file");
-        var product = "Syscalculator";
+        var product = PackageProfile.ProductName;
         var packageId = string.IsNullOrWhiteSpace(language.PackageKey) ? "-" : language.PackageKey;
         var fileName = code + ".lng";
         var version = "-";
@@ -1535,15 +1535,15 @@ public sealed class ToolEditorForm : Form
         {
             ["format"] = 1,
             ["key"] = languageCode,
-            ["id"] = "tiedragon.language." + languageCode,
-            ["producer"] = "Tiedragon",
-            ["product"] = "Syscalculator",
-            ["softwareId"] = "tiedragon.syscalculator",
+            ["id"] = PackageProfile.PackageIdPrefix + languageCode,
+            ["producer"] = PackageProfile.Producer,
+            ["product"] = PackageProfile.ProductName,
+            ["softwareId"] = PackageProfile.SoftwareId,
             ["languageCode"] = languageCode,
             ["displayName"] = displayName,
             ["nativeName"] = nativeName,
             ["packageVersion"] = DateTime.Now.ToString("yyyy.MM.dd.001"),
-            ["fallbackLanguage"] = "eng",
+            ["fallbackLanguage"] = PackageProfile.FallbackLanguage,
         };
 
         return JsonSerializer.Serialize(manifest, LanguagePackageJsonOptions);
@@ -2369,7 +2369,7 @@ public sealed class ToolEditorForm : Form
             using var dialog = new SaveFileDialog
             {
                 Title = TToolEditor("tool_editor.dialog.save_concept.title", "Save concept language package"),
-                FileName = "Syscalculator.Language." + SanitizeFileName(manifest.LanguageCode) + ObjectPackageExtension,
+                FileName = PackageProfile.ObjectPackageFilePrefix + SanitizeFileName(manifest.LanguageCode) + ObjectPackageExtension,
                 Filter = "Tiedragon object package (*.objpdk)|*.objpdk",
                 OverwritePrompt = true,
             };
@@ -2711,8 +2711,8 @@ public sealed class ToolEditorForm : Form
     {
         if (header.Format != LanguagePackageContainerFormat)
             throw new InvalidDataException("Packageheader formaat wordt niet ondersteund.");
-        if (!LanguagePackageSoftwareId.Equals(header.SoftwareId, StringComparison.OrdinalIgnoreCase))
-            throw new InvalidDataException("Package is niet bedoeld voor Syscalculator.");
+        if (!PackageProfile.SoftwareId.Equals(header.SoftwareId, StringComparison.OrdinalIgnoreCase))
+            throw new InvalidDataException("Package is niet bedoeld voor " + PackageProfile.ProductName + ".");
         if (!LanguagePackageType.Equals(header.PackageType, StringComparison.OrdinalIgnoreCase))
             throw new InvalidDataException("Package is geen taalpackage.");
         if (header.Encrypted)
@@ -5262,7 +5262,7 @@ public sealed class ToolEditorForm : Form
         using var dialog = new SaveFileDialog
         {
             Title = TToolEditor("tool_editor.compile.title", "Compile package"),
-            FileName = "Syscalculator-" + SanitizeFileName(manifest.LanguageCode) + ".lngpdk",
+            FileName = PackageProfile.CompiledPackageFilePrefix + SanitizeFileName(manifest.LanguageCode) + ".lngpdk",
             Filter = "Tiedragon language package (*.lngpdk)|*.lngpdk",
             OverwritePrompt = true,
         };
@@ -5280,7 +5280,7 @@ public sealed class ToolEditorForm : Form
             Directory.CreateDirectory(tempFolder);
             var objectPackagePath = Path.Combine(tempFolder, "source" + ObjectPackageExtension);
             WriteObjectPackageArchive(objectPackagePath);
-            var result = BuildLanguagePackage(objectPackagePath, outputPath);
+            var result = LanguagePackageCompiler.Compile(objectPackagePath, outputPath);
             SetStatus(TToolEditor("tool_editor.status.package_compiled", "Package compiled. SHA-256: ") + result.PackageSha256, isError: false);
             MessageBox.Show(
                 this,
@@ -5372,12 +5372,12 @@ public sealed class ToolEditorForm : Form
         }
 
         var manifest = ReadManifestProperties(_manifestText);
-        if (!manifest.Producer.Equals("Tiedragon", StringComparison.OrdinalIgnoreCase))
-            errors.Add("manifest.json producer moet Tiedragon zijn.");
-        if (!manifest.Product.Equals("Syscalculator", StringComparison.OrdinalIgnoreCase))
-            errors.Add("manifest.json product moet Syscalculator zijn.");
-        if (!manifest.SoftwareId.Equals(LanguagePackageSoftwareId, StringComparison.OrdinalIgnoreCase))
-            errors.Add("manifest.json softwareId moet " + LanguagePackageSoftwareId + " zijn.");
+        if (!manifest.Producer.Equals(PackageProfile.Producer, StringComparison.OrdinalIgnoreCase))
+            errors.Add("manifest.json producer moet " + PackageProfile.Producer + " zijn.");
+        if (!manifest.Product.Equals(PackageProfile.ProductName, StringComparison.OrdinalIgnoreCase))
+            errors.Add("manifest.json product moet " + PackageProfile.ProductName + " zijn.");
+        if (!manifest.SoftwareId.Equals(PackageProfile.SoftwareId, StringComparison.OrdinalIgnoreCase))
+            errors.Add("manifest.json softwareId moet " + PackageProfile.SoftwareId + " zijn.");
         if (!IsSafePackageToken(manifest.LanguageCode))
             errors.Add("manifest.json languageCode is ongeldig.");
         if (string.IsNullOrWhiteSpace(manifest.DisplayName))
@@ -5560,7 +5560,7 @@ public sealed class ToolEditorForm : Form
         var payloadSha256 = ComputeSha256Bytes(payload);
         var header = new LanguagePackageContainerHeader(
             LanguagePackageContainerFormat,
-            LanguagePackageSoftwareId,
+            PackageProfile.SoftwareId,
             LanguagePackageType,
             "zip",
             payloadSha256,
@@ -6141,9 +6141,9 @@ public sealed class ToolEditorForm : Form
                 return;
             }
 
-            RequireString(root, "producer", "Tiedragon", errors);
-            RequireString(root, "product", "Syscalculator", errors);
-            RequireString(root, "softwareId", "tiedragon.syscalculator", errors);
+            RequireString(root, "producer", PackageProfile.Producer, errors);
+            RequireString(root, "product", PackageProfile.ProductName, errors);
+            RequireString(root, "softwareId", PackageProfile.SoftwareId, errors);
             RequireString(root, "languageCode", null, errors);
             RequireString(root, "displayName", null, errors);
         }
@@ -7694,3 +7694,4 @@ public sealed class ToolEditorForm : Form
         }
     }
 }
+
