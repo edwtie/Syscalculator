@@ -2,7 +2,7 @@
 
 [English](README.md) · **Nederlands**
 
-Syscalculator is de nieuwe C#/.NET lijn van de oude Syscalculator/NOD software. De repository bevat nu meer dan alleen de NOD-engine: de WinForms app, Tiedragon graph-libraries, de nieuwe language-package toolchain, help/HTML tooling, updater en de onderhoudslijn voor Syscalculator 1.74.
+Syscalculator is de nieuwe C#/.NET lijn van de oude Syscalculator/NOD software. De repository bevat nu meer dan alleen de NOD-engine: de WinForms app, Tiedragon graph-libraries, de nieuwe language-package toolchain, help/HTML tooling, updater en de klassieke lijn van Syscalculator 1.8.
 
 De beta-lijn is bedoeld als geteste prerelease voor gebruikers die nieuwer willen
 testen dan production, maar stabieler dan daily. Deze branch bevat Beta 2 met de
@@ -37,7 +37,7 @@ De 25-mei assets staan als GitHub prerelease en zijn bedoeld om ook onder
 Historisch loopt de lijn terug naar Tiedos/Nodelistomzetter, Nodomzet en
 Hong-technologie uit 1997: gegevens converteren of omzetten als kernidee. Zie
 `docs/SYSCALCULATOR_HISTORY.md` voor de teruggevonden Wayback-bron en de relatie
-met MoneyCalculator, Syscalculator 1.74 en Syscalculator 2.0.
+met MoneyCalculator, de klassieke Syscalculator 1.74 en 1.8, en Syscalculator 2.0.
 
 ## Wat zit erin
 
@@ -50,17 +50,21 @@ met MoneyCalculator, Syscalculator 1.74 en Syscalculator 2.0.
 - Language Package 1.0 met `.lngpdk`, SHA-256 controle, quality gates, ToolEditor en HTML-help/media beheer.
 - Syscalculator laadt taal, help, NOD-help en formulekaart nu package-aware uit gebundelde `.lngpdk` packages, met fallback naar ingebouwde bestanden.
 - WinForms UI voor Syscalculator 2.0 daily/beta/production.
-- Test- en buildscripts voor daily, beta, production en de oude 1.74-lijn.
+- Test- en buildscripts voor daily, beta, production en de klassieke 1.8-lijn.
 
 ## Ontwikkellijnen
 
 ```text
-Syscalculator 1.74        VB6 onderhoudslijn voor NOD 1.0 legacy fixes
+Syscalculator 1.8         klassieke VB6-versie voor NOD 1.0, bijgewerkte opvolger van 1.74
 Syscalculator 2.0 Daily   actieve C#/.NET ontwikkellijn
 Syscalculator 2.0 Beta 2  volgende beta met Graph3D/geometry en Language Package 1.0
 ```
 
-Zie `docs/SYSCALCULATOR_1_74_MAINTENANCE.md` voor de onderhoudsregels van de oude VB6-lijn. Zie `docs/RELEASE_PLAN.md` voor de releaseplanning van 1.74, 2.0 Daily, Beta en Production.
+Syscalculator 1.8 krijgt alleen onderhoud. Nieuwe functies komen in Syscalculator 2.0.
+
+De versies vóór 1.74 zijn met de hand geprogrammeerd in VB6. Versie 1.74 en 1.8 zijn deels met AI bijgewerkt. Syscalculator 2.0 is vanaf nul gemaakt in C#/.NET, helemaal met AI, op basis van de ideeën, de NOD-taal en de keuzes van Edward Tie.
+
+Zie `docs/SYSCALCULATOR_1_74_MAINTENANCE.md` voor de onderhoudsregels van de klassieke VB6-lijn 1.8. Zie `docs/RELEASE_PLAN.md` voor de releaseplanning van 1.8, 2.0 Daily, Beta en Production.
 
 ## Projecten
 

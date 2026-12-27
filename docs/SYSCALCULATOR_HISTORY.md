@@ -95,9 +95,21 @@ Nodelistomzetter / Nodomzet
 
 ## Current line
 
-Syscalculator 1.74 is the VB6 maintenance line for classic NOD compatibility.
+Syscalculator 1.8 is the VB6 maintenance line for classic NOD compatibility. It is the updated successor to 1.74.
 Syscalculator 2.0 is the C#/.NET daily and beta line with NOD 2.0, Graph2D,
 Graph3D, geometry, help tooling and Language Package 1.0.
+
+## How each version was made
+
+| Version | How it was made |
+| --- | --- |
+| Before 1.74 | Programmed by hand in VB6 by Edward Tie |
+| 1.74 and 1.8 | The same VB6 code, updated partly with AI |
+| 2.0 | Written from scratch in C#/.NET, entirely with AI |
+
+The ideas, the NOD language and the design choices come from Edward Tie.
+
+## Why the 1997 page matters
 
 The recovered 1997 page is useful as historical evidence that the project did
 not start as a generic calculator. It grew from practical conversion software:

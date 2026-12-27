@@ -175,7 +175,7 @@ WebView2 is a build/package dependency for the WinForms preview UI. It is separa
 
 Enterprise features, including future SQL connector work, should document package choices before adding dependencies. Prefer small, direct packages over broad frameworks unless the feature needs them.
 
-Release planning lives in `docs/RELEASE_PLAN.md`. That document defines the separate 1.74 legacy line and the 2.0 daily, beta and production promotion path.
+Release planning lives in `docs/RELEASE_PLAN.md`. That document defines the separate classic 1.8 line and the 2.0 daily, beta and production promotion path.
 
 ## B. Architectural split
 

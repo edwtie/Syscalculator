@@ -2,7 +2,7 @@
 
 **English** · [Nederlands](README.nl.md)
 
-Syscalculator is the C#/.NET successor to the original Syscalculator/NOD software. This repository includes the NOD engine, the WinForms app, Tiedragon graph libraries, the language package toolchain, Help and HTML tools, the updater, and the Syscalculator 1.74 maintenance line.
+Syscalculator is the C#/.NET successor to the original Syscalculator/NOD software. This repository includes the NOD engine, the WinForms app, Tiedragon graph libraries, the language package toolchain, Help and HTML tools, the updater, and the classic Syscalculator 1.8 line.
 
 Beta is the tested prerelease channel between the Daily development channel and Production. This branch contains Beta 2 and the changes since Beta 1.
 
@@ -18,7 +18,7 @@ Beta 2 focuses on Graph3D and Help fixes, signed language packages, and the upda
 
 The updater uses the [Tiedragon update manifest](https://tiedragon.nl/api/syscalculator-updates/syscalculator.json). The May 25 assets are available as a [GitHub prerelease](https://github.com/edwtie/Syscalculator/releases) and are intended for publication under `tiedragon.nl/downloads/syscalculator/...` for the updater.
 
-Syscalculator's history goes back to Tiedos/Nodelistomzetter, Nodomzet, and Hong technology from 1997. Data conversion is the common thread. The [project history](docs/SYSCALCULATOR_HISTORY.md) includes an archived source and traces the relationship with MoneyCalculator, Syscalculator 1.74, and Syscalculator 2.0.
+Syscalculator's history goes back to Tiedos/Nodelistomzetter, Nodomzet, and Hong technology from 1997. Data conversion is the common thread. The [project history](docs/SYSCALCULATOR_HISTORY.md) includes an archived source and traces the relationship with MoneyCalculator, the classic Syscalculator 1.74 and 1.8, and Syscalculator 2.0.
 
 ## Features
 
@@ -29,17 +29,21 @@ Syscalculator's history goes back to Tiedos/Nodelistomzetter, Nodomzet, and Hong
 - Graph2D and Graph3D through the Tiedragon graph libraries. The 3D geometry tools include X/Y/Z coordinates, 2D and 3D modes, grids, axes, labels, a point table, red points, vector arrows, camera controls, a navigator, zoom, rotation, and a compass.
 - Language Package 1.0 with `.lngpdk` files, SHA-256 verification, quality checks, ToolEditor, and tools for Help HTML and media.
 - Interface text, Help, NOD Help, and formula cards loaded from bundled language packages, with fallback to built-in files.
-- A WinForms app for the Daily, Beta, and Production channels, plus build and test scripts for those channels and the legacy 1.74 line.
+- A WinForms app for the Daily, Beta, and Production channels, plus build and test scripts for those channels and the classic 1.8 line.
 
 ## Development and release channels
 
 | Line | Purpose |
 | --- | --- |
-| Syscalculator 1.74 | VB6 maintenance line for legacy NOD 1.0 fixes |
+| Syscalculator 1.8 | Classic VB6 version for NOD 1.0; the updated successor to 1.74 |
 | Syscalculator 2.0 Daily | Active C#/.NET development |
 | Syscalculator 2.0 Beta 2 | Tested prerelease with Graph3D geometry and Language Package 1.0 |
 
-See the [1.74 maintenance guide](docs/SYSCALCULATOR_1_74_MAINTENANCE.md) and the [release plan](docs/RELEASE_PLAN.md) for all channels, including Production.
+Syscalculator 1.8 only receives maintenance. New features go into Syscalculator 2.0.
+
+Versions before 1.74 were programmed by hand in VB6. Versions 1.74 and 1.8 were updated partly with AI. Syscalculator 2.0 was written from scratch in C#/.NET, entirely with AI, based on the ideas, NOD language, and design choices of Edward Tie.
+
+See the [classic 1.8 maintenance guide](docs/SYSCALCULATOR_1_74_MAINTENANCE.md) and the [release plan](docs/RELEASE_PLAN.md) for all channels, including Production.
 
 ## Repository layout
 

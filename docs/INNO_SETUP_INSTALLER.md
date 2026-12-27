@@ -38,13 +38,17 @@ Syscalculator still reports runtime diagnostics in About -> System information a
 
 ## Syscalculator 1.8 (1.8.0)
 
-Build with `BUILD_SYSCALCULATOR174_INSTALLER.bat -Compile -Channel production`. The installer preserves existing user catalogs.
+Build with `BUILD_SYSCALCULATOR174_INSTALLER.bat -Compile -Channel production`. The installer preserves existing user catalogs. It installs to `%LOCALAPPDATA%\Programs\Syscalculator 1.8`.
 
-## Syscalculator 1.74 RC2
+The script and batch files keep `174` in their names.
+
+## Syscalculator 1.74 RC2 (Earlier Version)
+
+This section describes the RC2 release. The current classic version is 1.8.
 
 The old VB6 line has a separate Inno Setup 6 script:
 
-Syscalculator 1.74 RC2 is planned as the final Syscalculator 1.x legacy release candidate for the old VB6 line. It keeps the classic NOD converter workflow available while reducing the risks around modern Windows installation and help files.
+Syscalculator 1.74 RC2 was planned as the final Syscalculator 1.x legacy release candidate for the old VB6 line. It keeps the classic NOD converter workflow available while reducing the risks around modern Windows installation and help files.
 
 The 1.74 legacy package also carries the newer euro countries, including recent euro adoptions such as Croatia 2023 and Bulgaria 2026.
 
@@ -58,7 +62,7 @@ Build it with:
 BUILD_SYSCALCULATOR174_INSTALLER.bat -Channel rc2
 ```
 
-The script creates the installer from the current 1.74 files. Use the separate VB6 compile task first when you need a fresh `freesyscal.exe`.
+The script creates the installer from the current classic source files. Use the separate VB6 compile task first when you need a fresh `freesyscal.exe`.
 
 ```bat
 BUILD_SYSCALCULATOR174_VB6_CANDIDATE.bat
@@ -76,7 +80,7 @@ Output is written to:
 artifacts\legacy\installer
 ```
 
-This installer uses a separate install directory:
+The RC2 installer used a separate install directory:
 
 ```text
 %LOCALAPPDATA%\Programs\Syscalculator 1.74

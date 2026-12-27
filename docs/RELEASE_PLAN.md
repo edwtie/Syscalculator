@@ -3,8 +3,8 @@
 ## Release Lines
 
 ```text
-Syscalculator 1.74
-= VB6 legacy maintenance line
+Syscalculator 1.8
+= classic VB6 maintenance line, the updated successor to 1.74
 = NOD 1.0 compatibility and small Windows fixes
 = release candidates first, then final legacy release
 
@@ -37,13 +37,13 @@ Daily builds deliberately skip MSIX so experimental work stays lightweight. Beta
 
 ## Current Priorities
 
-### 1.74 Legacy
+### 1.8 Classic
 
-- Keep the 1.74 line limited to legacy maintenance.
-- Test the 1.74 RC on Windows 11 first.
+- Keep the 1.8 line limited to legacy maintenance.
+- Test 1.8.0 on Windows 11 first.
 - Windows 7 and Windows 10 are older target systems and still need separate testing.
 - Release notes must say clearly that the VB6 runtime is old and no longer actively maintained by Microsoft.
-- Do not mix 2.0 features into 1.74.
+- Do not mix 2.0 features into 1.8.
 
 ### 2.0 Daily
 
@@ -161,7 +161,7 @@ Each GitHub release should include:
 - Runtime requirements.
 - Testing status.
 
-For 1.74, mention legacy VB6/runtime status.
+For 1.8, mention legacy VB6/runtime status.
 
 For 2.0 Daily, mention that it is a test build.
 
@@ -202,7 +202,7 @@ For 2.0 Production, keep the notes short, clear and user-facing.
 - WebView2 runtime availability on target machines still needs a final installer/runtime policy.
 - WebView2 package dependency is not the same as WebView2 Runtime availability on user machines.
 - Older Windows 7/10 testing is not complete.
-- Syscalculator 1.74 depends on old VB6-era runtime technology.
+- Syscalculator 1.8 depends on old VB6-era runtime technology.
 - Solver/formula animation is still experimental.
 - SQL connector and 3D graph work belong to enterprise/future phases, not a rushed production promise.
 
@@ -213,7 +213,7 @@ For 2.0 Production, keep the notes short, clear and user-facing.
    - Mention dependency cleanup and release planning.
    - Keep solver animation as experimental.
 
-2. Syscalculator 1.74 Final
+2. Syscalculator 1.8.0
    - Promote only after Windows 11 smoke test and any available Windows 7/10 checks.
    - Keep notes focused on legacy maintenance.
 

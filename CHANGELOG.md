@@ -3,8 +3,8 @@
 ## Development Lines
 
 ```text
-Syscalculator 1.74
-= VB6 maintenance line
+Syscalculator 1.8
+= classic VB6 maintenance line, updated successor to 1.74
 = NOD 1.0 legacy behavior
 = bugfixes only
 
@@ -743,6 +743,15 @@ Beperkingen:
 - moeilijk onderhoudbaar
 - lastig te converteren naar moderne .NET
 - automatische VB6-.NET conversiepoging leverde te veel ballast op
+
+### Syscalculator 1.8
+
+#### Syscalculator 1.8.0 Classic Version
+
+- The calculator and the editor now share version 1.8.
+- First startup creates a missing user catalog.
+- Upgrades keep existing user catalogs and the digit and symbol settings of a 1.74 profile.
+- Dutch and Spanish language files use the encoding read by VB6.
 
 ### Syscalculator 1.74
 

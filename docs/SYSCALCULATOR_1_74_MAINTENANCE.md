@@ -1,7 +1,11 @@
-# Syscalculator 1.74 Maintenance
+# Syscalculator 1.8 Maintenance
 
-Syscalculator 1.74 is de onderhoudslijn voor de oude VB6/NOD 1.0 codebase.
+Syscalculator 1.8 is de klassieke versie: de onderhoudslijn voor de oude VB6/NOD 1.0 codebase.
+Versie 1.8 is de bijgewerkte opvolger van 1.74.
 Deze lijn is bedoeld voor stabiliteit en compatibiliteit, niet voor grote nieuwe functies.
+
+De map `legacy/Syscalculator174.VB6`, de batch-bestanden en dit document houden `174` of `1_74` in hun naam.
+Zo blijven scripts en links werken.
 
 ## Doel
 
@@ -46,16 +50,16 @@ nulnul
 
 ## Onderhoudsregels
 
-- Geen NOD 2.0 syntax toevoegen aan 1.74.
+- Geen NOD 2.0 syntax toevoegen aan 1.8.
 - Geen UI-herbouw in VB6.
 - Geen gedrag wijzigen dat bestaande `.nod` bestanden kan breken.
 - Fixes moeten klein, uitlegbaar en terug te testen zijn.
-- 1.74 blijft VB6/NOD 1.0.
+- 1.8 blijft VB6/NOD 1.0.
 - 2.0 blijft C#/.NET/NOD 2.0 met legacy compatibility.
 
 ## Compatibility Matrix
 
-Syscalculator 1.74 moet als legacy-lijn getest worden op:
+Syscalculator 1.8 moet als legacy-lijn getest worden op:
 
 ```text
 Windows XP 32-bit     = legacy smoke test / oude gebruikers
@@ -85,7 +89,7 @@ Release-gate:
 - Geen oude output-bestanden, installers of archiefrommel uit `corr/Output` gebruiken.
 - Geen verdachte oude `.exe` bestanden aanraken of uitvoeren.
 - Geen brede refactor van VB6.
-- Geen productienaam of 2.0-beta branding terugporten naar 1.74.
+- Geen productienaam of 2.0-beta branding terugporten naar 1.8.
 
 ## Releasevorm
 
@@ -93,20 +97,20 @@ Release-gate:
 Syscalculator 2.0 Daily      actieve C#/.NET ontwikkel- en testlijn
 Syscalculator 2.0 Beta       prerelease voor testers
 Syscalculator 2.0 Production stabiele publieke 2.0-lijn
-Syscalculator 1.74.x         VB6/NOD 1.0 onderhoud / legacy fix
+Syscalculator 1.8.x          VB6/NOD 1.0 onderhoud / legacy fix
 ```
 
-Syscalculator 1.74 is de vierde releaseweg. Deze lijn staat naast Daily, Beta
+Syscalculator 1.8 is de vierde releaseweg. Deze lijn staat naast Daily, Beta
 en Production, maar hoort inhoudelijk niet bij Syscalculator 2.0. Nieuwe
 features zoals NOD 2.0, Graph3D, Language Package 1.0 en package signing blijven
-in de 2.0-lijn. De 1.74-lijn blijft klein: klassieke `.nod` bestanden,
+in de 2.0-lijn. De 1.8-lijn blijft klein: klassieke `.nod` bestanden,
 VB6-compatibiliteit, CHM-help, installeronderhoud en veilige bugfixes.
 
 ### Euro NOD Candidate
 
-Nieuwe euro-landen kunnen eerst als data-only candidate voor 1.74 worden klaargezet. Dit verandert geen VB6-code en voegt geen NOD 2.0 syntax toe.
+Nieuwe euro-landen kunnen eerst als data-only candidate voor 1.8 worden klaargezet. Dit verandert geen VB6-code en voegt geen NOD 2.0 syntax toe.
 
-Noem dit pas een release nadat de 1.74-bron getest en gecompileerd is.
+Noem dit pas een release nadat de 1.8-bron getest en gecompileerd is.
 
 Gebruik:
 
@@ -146,13 +150,13 @@ SIT
 SKK
 ```
 
-De 1.74 legacy-bron bevat ook een VB6-compatible Operatie Decibel converter:
+De 1.8-bron bevat ook een VB6-compatible Operatie Decibel converter:
 
 ```text
 Text/operatie_decibel_1995.nod
 ```
 
-Deze gebruikt oude `chg old,new` prefixregels zonder quotes, omdat de VB6 1.74 `chg` parser quotes niet verwijdert.
+Deze gebruikt oude `chg old,new` prefixregels zonder quotes, omdat de VB6 `chg` parser quotes niet verwijdert.
 
 Compile-stap voor release:
 
@@ -185,7 +189,7 @@ VB6.EXE /MAKE Project1.vbp /OUT artifacts\legacy\vb6-compile\Syscalculator174.co
 Voor de oude VB6-bron is er een lichte test-runner. Dit zijn geen moderne in-process VB6 unit tests, maar onderhoudstests rond de broncode:
 
 - verplichte VB6-bestanden bestaan
-- `Project1.vbp` bevat de 1.74 candidate-instellingen
+- `Project1.vbp` bevat de instellingen van 1.8
 - oude bronmap-paden zijn niet teruggekomen
 - `freesyscal.cfg` en `freesysc.cfg` verwijzen naar bestaande `.nod` en taalbestanden
 - eerder gevonden bugfixes blijven aanwezig
@@ -202,9 +206,9 @@ Met echte VB6 compile erbij:
 TEST_SYSCALCULATOR174_LEGACY.bat -Compile
 ```
 
-### Windows 11 Startup Fix Candidate
+### Windows 11 Startup Fix
 
-De 1.74-bron bevat een candidate-fix voor starten op nieuwere Windows 11 installaties:
+De 1.8-bron bevat een fix voor starten op nieuwere Windows 11 installaties:
 
 - lees `first` eerst uit HKCU en pas daarna uit HKLM
 - behandel ontbrekende `Migration` als eerste start wanneer `freesyscal.cfg` ontbreekt
@@ -215,7 +219,7 @@ Ook hiervoor geldt: eerst testen en `Syscalculator174.local.vbp` compileren voor
 De changelog moet per fix duidelijk vermelden:
 
 ```text
-Lijn: 1.74 maintenance
+Lijn: 1.8 maintenance
 Bestand:
 Probleem:
 Fix:
