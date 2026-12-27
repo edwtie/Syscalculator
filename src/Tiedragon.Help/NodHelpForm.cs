@@ -780,7 +780,7 @@ public sealed class HelpSignedPackageBadge : Control
     {
         base.OnPaint(e);
         var color = Verified ? Color.FromArgb(34, 197, 94) : Color.FromArgb(239, 68, 68);
-        HelpSignedLockSvg.Draw(e.Graphics, new Rectangle(2, 1, Width - 4, Height - 2), color);
+        HelpSignedLockSvg.Draw(e.Graphics, new Rectangle(2, 1, Width - 4, Height - 2), color, Verified);
     }
 }
 
@@ -971,7 +971,8 @@ internal static class HelpSignedLockSvg
         .Select(part => new SvgPathShape(part.UseBadgeColor, BuildSvgPath(part.Data)))
         .ToArray());
 
-    public static void Draw(Graphics graphics, Rectangle bounds, Color badgeColor)
+    // signed: groen slot met vink; niet signed: rood slot met kruis, zodat het ook zonder kleur duidelijk is.
+    public static void Draw(Graphics graphics, Rectangle bounds, Color badgeColor, bool signed)
     {
         if (bounds.Width <= 0 || bounds.Height <= 0)
             return;
@@ -989,8 +990,18 @@ internal static class HelpSignedLockSvg
 
         foreach (var shape in SvgShapes.Value)
         {
+            if (!signed && !shape.UseBadgeColor)
+                continue;
+
             using var brush = new SolidBrush(shape.UseBadgeColor ? badgeColor : Color.White);
             graphics.FillPath(brush, shape.Path);
+        }
+
+        if (!signed)
+        {
+            using var pen = new Pen(Color.White, 109f) { StartCap = LineCap.Round, EndCap = LineCap.Round };
+            graphics.DrawLine(pen, 5877f, 1389f, 6151f, 1663f);
+            graphics.DrawLine(pen, 6151f, 1389f, 5877f, 1663f);
         }
 
         graphics.Restore(state);

@@ -318,7 +318,7 @@ internal sealed class LanguageSelectionForm : Form
 
     private void DrawTrustLock(Graphics graphics, Rectangle bounds, bool signed)
     {
-        LanguageSignedLockSvg.Draw(graphics, bounds, signed ? SuccessColor : DangerColor);
+        LanguageSignedLockSvg.Draw(graphics, bounds, signed ? SuccessColor : DangerColor, signed);
     }
 
     private void ApplyThemeToButton(Button button)
@@ -554,18 +554,18 @@ internal sealed class LanguageSelectionForm : Form
         private sealed class SignedBadge : Control
         {
             private readonly bool _signed;
-            private readonly Color _successColor;
+            private readonly Color _badgeColor;
 
-            public SignedBadge(bool signed, Color successColor)
+            public SignedBadge(bool signed, Color badgeColor)
             {
                 _signed = signed;
-                _successColor = successColor;
+                _badgeColor = badgeColor;
             }
 
             protected override void OnPaint(PaintEventArgs e)
             {
                 base.OnPaint(e);
-                LanguageSignedLockSvg.Draw(e.Graphics, new Rectangle(2, 2, Width - 4, Height - 4), _signed ? _successColor : Color.Gray);
+                LanguageSignedLockSvg.Draw(e.Graphics, new Rectangle(2, 2, Width - 4, Height - 4), _badgeColor, _signed);
             }
         }
     }
@@ -587,7 +587,8 @@ internal sealed class LanguageSelectionForm : Form
             .Select(part => new SvgPathShape(part.UseBadgeColor, BuildSvgPath(part.Data)))
             .ToArray());
 
-        public static void Draw(Graphics graphics, Rectangle bounds, Color badgeColor)
+        // signed: groen slot met vink; niet signed: rood slot met kruis, zodat het ook zonder kleur duidelijk is.
+        public static void Draw(Graphics graphics, Rectangle bounds, Color badgeColor, bool signed)
         {
             if (bounds.Width <= 0 || bounds.Height <= 0)
                 return;
@@ -606,8 +607,18 @@ internal sealed class LanguageSelectionForm : Form
 
             foreach (var shape in SvgShapes.Value)
             {
+                if (!signed && !shape.UseBadgeColor)
+                    continue;
+
                 using var brush = new SolidBrush(shape.UseBadgeColor ? badgeColor : Color.White);
                 graphics.FillPath(brush, shape.Path);
+            }
+
+            if (!signed)
+            {
+                using var pen = new Pen(Color.White, 109f) { StartCap = LineCap.Round, EndCap = LineCap.Round };
+                graphics.DrawLine(pen, 5877f, 1389f, 6151f, 1663f);
+                graphics.DrawLine(pen, 6151f, 1389f, 5877f, 1663f);
             }
 
             graphics.Restore(state);
