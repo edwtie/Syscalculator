@@ -212,7 +212,7 @@ Test-Case "Legacy help and metadata identify Syscalculator 1.74" {
 
 Test-Case "Legacy switch menu describes reverse direction" {
     $english = Read-Text (Join-Path $projectDir "eng.lng")
-    $dutch = [Text.Encoding]::Unicode.GetString([IO.File]::ReadAllBytes((Join-Path $projectDir "ned.lng")))
+    $dutch = Read-LegacyText (Join-Path $projectDir "ned.lng")
     $form = Read-Text (Join-Path $projectDir "Form1.frm")
 
     Assert-True ($english.Contains('1,205,"Reverse direction",""')) "English menu still uses the unclear Switch label."
@@ -224,7 +224,7 @@ Test-Case "Legacy switch menu describes reverse direction" {
 
 Test-Case "Legacy startup menu describes Windows startup" {
     $english = Read-Text (Join-Path $projectDir "eng.lng")
-    $dutch = [Text.Encoding]::Unicode.GetString([IO.File]::ReadAllBytes((Join-Path $projectDir "ned.lng")))
+    $dutch = Read-LegacyText (Join-Path $projectDir "ned.lng")
     $form = Read-Text (Join-Path $projectDir "Form1.frm")
 
     Assert-True ($english.Contains('1,204,"Start with Windows",""')) "English menu still uses the unclear Startup label."
@@ -461,6 +461,12 @@ Test-Case "Language files have terminators" {
         $text = Read-Text $path
         Assert-True ($text -match "(?m)^end,") "$language has no end terminator."
     }
+}
+
+Test-Case "Missing user catalogs are created independently of the in-memory defaults" {
+    $form = Read-Text (Join-Path $projectDir "Form1.frm")
+    $guard = 'If Dir$(Apppaths + "\freesyscal.cfg") = "" And Dir$(Apppaths + "\freesysc.cfg") = "" Then Call savefirstconfig'
+    Assert-True ($form.Contains($guard)) "A clean profile can still start without saving its catalog."
 }
 
 Test-Case "Startup config delete is protected" {
